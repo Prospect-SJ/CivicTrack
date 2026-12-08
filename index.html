@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CivicTrack – Citizen Grievance Triage</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" class="modal hidden"><div class="mbox"><div id="mbody"></div></div></div>
+
+<!-- LANDING -->
+<section id="landing" class="view">
+ <header class="top"><a class="brand" href="#landing">Civic<span>Track</span></a>
+  <nav><a href="#landing" data-scroll="about">About</a><a href="#landing" data-scroll="how">How it works</a><a href="#landing" data-scroll="help">Help</a><a href="#admin" class="btn sm">Staff Login</a></nav></header>
+ <div class="hero" id="about"><div class="wrap"><p class="kicker">Public grievance management &middot; Academic prototype</p><h1>Report an issue. Track its resolution.</h1>
+  <p class="lead">CivicTrack helps citizens report local problems and follow them until they are resolved. Each report is sorted into a category, given a priority, checked for duplicates and directed to the right department.</p></div></div>
+ <div class="wrap"><div class="cards3">
+  <a class="svc" href="#citizen" data-tab="submit"><h3>Report a Grievance</h3><p>Describe a problem in your area, such as a road, water, waste or street lighting issue.</p><span class="btn">Report</span></a>
+  <a class="svc" href="#track"><h3>Track a Grievance</h3><p>Enter your reference ID to see the current status and every update.</p><span class="btn">Track</span></a>
+  <a class="svc" href="#admin"><h3>Staff Access</h3><p>For authorised officers to review, assign and resolve grievances.</p><span class="btn ghost">Staff Login</span></a></div>
+  <section id="how"><h2>How it works</h2><ol class="proc"><li><b>Submit</b><span>You describe the issue and where it is. You receive a reference ID.</span></li><li><b>Review</b><span>The system suggests a category and priority and flags possible duplicates. An officer checks and assigns it.</span></li><li><b>Resolve</b><span>The department acts. Every update is recorded and visible when you track your ID.</span></li></ol></section>
+  <section id="help" class="card"><h3>Help</h3><p>Keep your reference ID safe: it is the only way to look up a grievance. Contact numbers are never shown on the tracking page. This is a college prototype, not an official government service, and data is stored only in this browser.</p></section></div>
+ <footer>CivicTrack &middot; Intelligent Citizen Grievance Triage, Deduplication and Accountability &middot; Academic prototype</footer>
+</section>
+
+<!-- CITIZEN -->
+<section id="citizen" class="view hidden">
+ <header class="top"><b class="brand">Civic<span>Track</span> · Citizen</b>
+  <nav><a href="#landing">Home</a><a href="#citizen" data-tab="submit">Submit</a><a href="#citizen" data-tab="mine">My Dashboard</a><a href="#track">Track</a></nav></header>
+ <div class="wrap">
+  <div id="cz-submit">
+   <h2>Submit a Grievance</h2>
+   <form id="gform" class="card" novalidate>
+    <fieldset class="sec"><legend>01 &mdash; Citizen Information</legend><div class="form">
+     <label>Citizen name *<input name="citizenName" required minlength="2" autocomplete="name"></label>
+     <label>Contact number (optional)<input name="contactNumber" inputmode="tel" placeholder="10-digit number"></label></div></fieldset>
+    <fieldset class="sec"><legend>02 &mdash; Grievance Details</legend><div class="form">
+     <label class="full">Grievance title *<input name="title" required minlength="5"></label>
+     <label class="full">Detailed description *<textarea name="description" rows="5" required minlength="20"></textarea></label>
+     <label>Category<select name="category"><option value="">Auto-detect (recommended)</option></select><small>The system analyses your description to suggest an appropriate category.</small></label>
+     <label>Location / locality *<input name="location" required></label>
+     <label>Date of occurrence (optional)<input type="date" name="occurredOn"></label></div></fieldset>
+    <fieldset class="sec"><legend>03 &mdash; Supporting Information</legend><div class="form"><label class="full">Supporting details (optional)<input name="support" placeholder="Landmarks, how long the issue has existed, etc."></label></div></fieldset>
+    <p id="gerr" class="err" role="alert"></p><button class="btn">Submit Grievance</button></form></div>
+  <div id="cz-confirm" class="hidden"></div>
+  <div id="cz-mine" class="hidden"><h2>My Dashboard</h2><div id="cz-stats"></div></div>
+ </div></section>
+
+<!-- TRACK -->
+<section id="track" class="view hidden">
+ <header class="top"><a class="brand" href="#landing">Civic<span>Track</span></a><nav><a href="#landing">Home</a><a href="#citizen" data-tab="submit">Report</a><a href="#track">Track</a></nav></header>
+ <div class="wrap"><h2>Track Your Grievance</h2><p class="muted">Enter the reference ID you received when you submitted your grievance to see its current status and full history.</p>
+  <form id="tform" class="card trow"><label>Reference ID<input id="tid" placeholder="e.g. CT-2026-0001" required autocomplete="off"></label><button class="btn">Search</button></form>
+  <p class="hint">Example: <b>CT-2026-0001</b>. Your ID is shown on the confirmation page after you submit, in the format CT-year-number.</p>
+  <div id="tres"></div>
+  <div id="tinit"><div class="cards3"><div class="card"><h3>1. Review</h3><p>An officer checks your grievance.</p></div><div class="card"><h3>2. Assignment</h3><p>It is sent to the responsible department.</p></div><div class="card"><h3>3. Resolution</h3><p>The department acts and records the outcome.</p></div></div>
+   <div class="card"><h3>Need help?</h3><p>Lost your ID? Check the confirmation page you saw after submitting. IDs always start with CT.</p></div></div>
+  <p class="notice"><b>Prototype notice:</b> this lookup uses only the reference ID and is not identity verification. A production system would need proper authentication.</p>
+  <p><a class="btn ghost" href="#citizen" data-tab="submit">Report a new grievance</a></p></div></section>
+
+<!-- ADMIN LOGIN -->
+<section id="admin" class="view hidden">
+ <header class="top"><b class="brand">Civic<span>Track</span> &middot; Staff</b><nav><a href="#landing">Home</a></nav></header>
+ <div class="wrap narrow"><form id="lform" class="card" novalidate><h2>Staff Sign-in</h2>
+  <label>Username<input id="lu" autocomplete="username" required></label>
+  <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+  <p id="lerr" class="err" role="alert"></p><button class="btn">Sign in</button>
+  <p class="muted hint">Demo login: <b>admin</b> / <b>civic123</b><br>This sign-in is simulated for the prototype and is not real security.</p></form></div></section>
+
+<!-- ADMIN APP -->
+<section id="app" class="view hidden">
+ <aside id="side"><b class="brand">Civic<span>Track</span></b><div id="menu"></div>
+  <button class="btn ghost sm" id="logout">Log out</button></aside>
+ <main><button id="burger" class="btn ghost sm">☰ Menu</button><div id="page"></div></main></section>
+<script src="script.js"></script></body></html>
