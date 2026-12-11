@@ -67,3 +67,8 @@ th{color:var(--tx2);font-weight:500;background:var(--ice)}tr.click{transition:ba
 .kv{display:grid;grid-template-columns:160px 1fr;gap:6px 12px;font-size:.9rem;margin:0}.kv dt{color:var(--tx2);font-weight:500}.kv dd{margin:0}
 @media(max-width:760px){#side{position:fixed;left:-260px;top:0;bottom:0;z-index:40;transition:left .2s var(--ease)}#side.open{left:0;box-shadow:0 0 0 100vmax #0006}#burger{display:inline-flex}.form{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:0}.kv dd{margin-bottom:8px}.trow{flex-direction:column;align-items:stretch}main{padding:14px}.top nav{gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* SLA monitoring */
+.sla-ok{background:#E3EFE8;color:var(--ok);border-color:var(--ok)}.sla-soon{background:#F8EEDB;color:#7A4F0A;border-color:var(--amb)}.sla-over{background:#F7E6E8;color:var(--crim);border-color:var(--crim);font-weight:600}.sla-closed{background:#E9EBEE;color:var(--tx2);border-color:var(--bd)}
+.metric.m-ok{border-left:4px solid var(--ok)}.metric.m-soon{border-left:4px solid var(--amb)}.metric.m-over{border-left:4px solid var(--crim)}
+.metric.m-ok b{color:var(--ok)}.metric.m-soon b{color:var(--amb)}.metric.m-over b{color:var(--crim)}
+.tm-over{color:var(--crim);font-weight:500}.tm-soon{color:var(--amb);font-weight:500}.sec-h{margin:22px 0 10px}.sla-note{font-size:.85rem}
